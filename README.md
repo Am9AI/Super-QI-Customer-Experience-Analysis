@@ -27,6 +27,12 @@ Unlike a basic sentiment analysis project, this analysis focuses on transforming
 
 ---
 
+# Dashboard
+
+![Super QI Dashboard](image.png)
+
+---
+
 ## Analysis Included
 
 - ⭐ Rating Distribution
