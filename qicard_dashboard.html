@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QiCard Reviews Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy-950:#0b1220;
+    --navy-900:#101a2e;
+    --navy-800:#152238;
+    --navy-700:#1c2f4a;
+    --line:#28394f;
+    --text:#eef2f7;
+    --muted:#93a3b8;
+    --red:#e5484d;
+    --red-dim:#3a1f22;
+    --green:#33b17c;
+    --amber:#e0a83e;
+    --accent:#5b8def;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--navy-950);
+    color:var(--text);
+    font-family:"Segoe UI", -apple-system, Helvetica, Arial, sans-serif;
+    padding:32px 40px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  header{margin-bottom:28px;}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  h1{
+    font-size:28px;
+    margin:0 0 6px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .sub{color:var(--muted);font-size:14px;}
+
+  .kpis{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin:28px 0;
+  }
+  .kpi{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 18px 16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .kpi::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:var(--accent-bar,var(--accent));
+  }
+  .kpi.warn::before{background:var(--red);}
+  .kpi-label{
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .kpi-value{font-size:26px;font-weight:700;}
+  .kpi-value.bad{color:var(--red);}
+  .kpi-foot{font-size:11.5px;color:var(--muted);margin-top:4px;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .grid.full{grid-template-columns:1fr;}
+  .panel{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px 14px;
+  }
+  .panel h2{
+    font-size:14px;
+    font-weight:700;
+    margin:0 0 2px;
+  }
+  .panel .desc{
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  .chart-box{position:relative;height:230px;}
+  .chart-box.tall{height:280px;}
+
+  .takeaways{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+  }
+  .takeaways h2{font-size:14px;margin:0 0 14px;}
+  .tk-item{
+    display:flex;
+    gap:12px;
+    padding:11px 0;
+    border-top:1px solid var(--line);
+  }
+  .tk-item:first-of-type{border-top:none;}
+  .tk-badge{
+    flex:0 0 22px; height:22px;
+    border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px; font-weight:700;
+    background:var(--navy-700);
+    color:var(--accent);
+  }
+  .tk-badge.bad{color:var(--red);}
+  .tk-text{font-size:12.5px;line-height:1.5;color:#d7dee8;}
+  .tk-text b{color:var(--text);}
+
+  footer{
+    margin-top:26px;
+    font-size:11px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Data Analysis &middot; Google Play Store</div>
+    <h1>QiCard Reviews Dashboard</h1>
+    <div class="sub">25,535 reviews analyzed &middot; Prepared by Amna</div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Total Reviews</div>
+      <div class="kpi-value">25,535</div>
+      <div class="kpi-foot">Jan 2024 &ndash; Jun 2026</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Overall Avg Rating</div>
+      <div class="kpi-value">3.08<span style="color:var(--muted);font-size:15px;">/5</span></div>
+      <div class="kpi-foot">Across all versions</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">1-Star Reviews</div>
+      <div class="kpi-value bad">43.9%</div>
+      <div class="kpi-foot">vs. 47.3% 5-star</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">Worst Month</div>
+      <div class="kpi-value bad">1.66</div>
+      <div class="kpi-foot">December 2025</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Rating Distribution</h2>
+      <div class="desc">Reviews are polarized &mdash; the middle ratings barely register</div>
+      <div class="chart-box"><canvas id="ratingChart"></canvas></div>
+    </div>
+    <div class="takeaways">
+      <h2>Key Takeaways</h2>
+      <div class="tk-item">
+        <div class="tk-badge bad">!</div>
+        <div class="tk-text"><b>91% polarized.</b> Ratings cluster at 1&#9733; (43.9%) and 5&#9733; (47.3%); the 2&ndash;4 star range is only 8.8%.</div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-badge bad">!</div>
+        <div class="tk-text"><b>Dec 2025 collapse.</b> Average rating fell to 1.66, far below the 3.3&ndash;4.3 seen in surrounding months.</div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-badge bad">!</div>
+        <div class="tk-text"><b>v1.0.44 is the worst release</b> on record (avg 1.61), aligning with the December 2025 dip.</div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-badge">i</div>
+        <div class="tk-text">Only <b>0.4%</b> of reviews received a developer reply.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Monthly Average Rating &mdash; 2025</h2>
+      <div class="desc">A single-month crash in December, recovering by year-end 2026</div>
+      <div class="chart-box"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>Best &amp; Worst App Versions</h2>
+      <div class="desc">Average rating by version (10 most notable)</div>
+      <div class="chart-box tall"><canvas id="versionChart"></canvas></div>
+    </div>
+  </div>
+
+  <footer>
+    Methodology: analysis performed in Microsoft Excel (PivotTables) on a cleaned dataset of 25,535 QiCard Play Store reviews. Missing App Version values were imputed as "Unknown" and retained rather than dropped.
+  </footer>
+
+</div>
+
+<script>
+Chart.defaults.color = "#93a3b8";
+Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+Chart.defaults.font.size = 11;
+
+const gridColor = "#1c2f4a";
+
+// 1. Rating distribution
+new Chart(document.getElementById('ratingChart'), {
+  type: 'bar',
+  data: {
+    labels: ['1 star','2 stars','3 stars','4 stars','5 stars'],
+    datasets: [{
+      data: [11216, 587, 765, 884, 12083],
+      backgroundColor: ['#e5484d','#3a4a63','#3a4a63','#3a4a63','#33b17c'],
+      borderRadius: 4,
+      maxBarThickness: 48
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' reviews'}} },
+    scales:{
+      x:{ grid:{display:false} },
+      y:{ grid:{color:gridColor}, ticks:{callback:v=>v.toLocaleString()} }
+    }
+  }
+});
+
+// 2. Monthly trend 2025
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [{
+      data: [2.77,3.39,3.73,4.04,4.30,3.98,3.45,3.37,3.39,3.63,3.64,1.66],
+      borderColor:'#5b8def',
+      backgroundColor:'rgba(91,141,239,0.12)',
+      pointBackgroundColor: (ctx)=> ctx.dataIndex===11 ? '#e5484d' : '#5b8def',
+      pointRadius: (ctx)=> ctx.dataIndex===11 ? 6 : 3,
+      borderWidth:2.5,
+      fill:true,
+      tension:0.3
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{callbacks:{label:c=>'Avg rating: '+c.parsed.y.toFixed(2)}} },
+    scales:{
+      x:{ grid:{display:false} },
+      y:{ min:0, max:5, grid:{color:gridColor} }
+    }
+  }
+});
+
+// 3. App versions
+const vLabels = ['1.0.25 (best)','1.0.24','1.0.15','1.0.23','1.0.56 (latest)','1.0.40','1.0.17','1.0.50','1.0.51','1.0.44 (worst)'];
+const vData   = [4.31,4.34,4.24,4.20,4.02,2.79,2.96,2.95,2.75,1.61];
+new Chart(document.getElementById('versionChart'), {
+  type: 'bar',
+  data: {
+    labels: vLabels,
+    datasets: [{
+      data: vData,
+      backgroundColor: vData.map(v => v < 3 ? '#e5484d' : '#33b17c'),
+      borderRadius: 4,
+      maxBarThickness: 18
+    }]
+  },
+  options: {
+    indexAxis:'y',
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{callbacks:{label:c=>'Avg rating: '+c.parsed.x.toFixed(2)}} },
+    scales:{
+      x:{ min:0, max:5, grid:{color:gridColor} },
+      y:{ grid:{display:false} }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
